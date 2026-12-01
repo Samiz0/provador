@@ -8,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#d9c5e8">
 
 <title>Provador</title>
 
@@ -16,7 +16,7 @@
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
@@ -26,41 +26,42 @@
 
    PICTURE the product grid, plus a body drawing with yellow tape bands
 
-   COLOUR white ground, near-black ink, raspberry accent, tape yellow
+   COLOUR dreamy lilac and blush pink, pearl white text, soft iridescent accents
 
    TYPE Instrument Serif titles + Inter for the interface
 
    LAYOUT phone first: one column, sticky action bar; grid 2 to 4 columns */
 
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#151314,#f4eef1);--soft:light-dark(#6d6668,#a99fa4);--line:light-dark(#e6e1e3,#2e292c);--card:light-dark(#f4f1ef,#1f1b1e);--acc:light-dark(#c4215b,#ff5a91);--acc-ink:#ffffff;--tape:#f2c41d;--ok:light-dark(#1f7a4a,#5fd39a);--warn:light-dark(#a35a00,#f2b35c)}
+:root{color-scheme:light;--bg:#d9c8e8;--ink:#fff;--soft:#fff;--line:rgb(255 255 255/.56);--card:rgb(255 255 255/.18);--acc:#c78fce;--acc-ink:#fff;--tape:#f5dc90;--ok:#dff7df;--warn:#fff0c9}
 
 *{box-sizing:border-box;min-width:0}
 
 html,body{margin:0}
 
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 8% 6%,rgb(255 236 244/.9),transparent 33%),radial-gradient(ellipse at 94% 18%,rgb(194 222 247/.72),transparent 30%),radial-gradient(ellipse at 55% 100%,rgb(247 204 225/.8),transparent 42%),linear-gradient(135deg,#d8c9ea,#c9c5e6 48%,#efc9df);background-attachment:fixed;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;text-shadow:0 1px 5px rgb(75 52 98/.38)}
 
 button,input,select{font:inherit;color:inherit}
 
-h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:700;line-height:1.05;letter-spacing:-.035em;margin:0;text-shadow:0 2px 12px rgb(94 61 118/.28)}
 
 h1{font-size:30px}
 
 h2{font-size:clamp(32px,8vw,44px);text-wrap:balance}
+.titulo-escolha{margin-bottom:24px}
 
 h3{font-size:24px}
 
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 120px max(16px,env(safe-area-inset-right))}
 
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:rgb(204 192 227/.62);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 
 .top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
 
-.tabs{display:flex;background:var(--card);border-radius:999px;padding:4px}
+.tabs{display:flex;background:rgb(255 255 255/.22);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(10px)}
 
 .tabs button{border:0;background:none;padding:8px 16px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px;cursor:pointer}
 
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button[aria-pressed=true]{background:linear-gradient(135deg,#d59dd5,#a9a9dd);color:#fff;border:1px solid rgb(255 255 255/.7);box-shadow:0 3px 12px rgb(89 64 117/.22)}
 
 .steps{display:flex;gap:6px;margin:18px 0 6px;font-size:14px;color:var(--soft)}
 
@@ -74,7 +75,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 
-.cat{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:12px;cursor:pointer;min-height:44px}
+.cat{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1.5px solid var(--line);background:linear-gradient(145deg,rgb(255 255 255/.35),rgb(221 204 238/.25));border-radius:18px;padding:12px;cursor:pointer;min-height:44px;box-shadow:0 8px 24px rgb(90 68 112/.08);backdrop-filter:blur(10px)}
 
 .cat svg{width:56px;height:56px}
 
@@ -82,7 +83,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 
 .cat small{color:var(--soft);font-size:13px}
 
-.cat[aria-pressed=true]{border-color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}
+.cat[aria-pressed=true]{border-color:rgb(255 255 255/.9);background:linear-gradient(145deg,rgb(245 194 224/.68),rgb(188 177 225/.7));box-shadow:inset 0 0 0 1px rgb(255 255 255/.5),0 8px 22px rgb(97 64 119/.18)}
 
 .subs{display:grid;gap:14px;margin-top:4px}
 
@@ -90,27 +91,27 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 
-.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip{border:1.5px solid var(--line);background:rgb(255 255 255/.2);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(8px)}
 
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#d6a0d1,#a7a7d9);border-color:rgb(255 255 255/.86);color:#fff;box-shadow:0 3px 12px rgb(89 64 117/.2)}
 
 .dot{width:16px;height:16px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);flex:none}
 
 .est{background:conic-gradient(#e8a0b8 0 25%,#2e5ea8 0 50%,#e9c23a 0 75%,#3f7d4e 0)}
 
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgb(211 196 230/.78);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 
 .barra>div{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
 
 .barra small{color:var(--soft);font-size:13px;line-height:1.3}
 
-.btn{border:0;background:var(--acc);color:var(--acc-ink);font-weight:600;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;white-space:nowrap}
+.btn{border:1px solid rgb(255 255 255/.7);background:linear-gradient(135deg,#d69ed4,#a5a6da);color:var(--acc-ink);font-weight:600;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;white-space:nowrap;box-shadow:0 5px 16px rgb(90 63 117/.2)}
 
 .btn:disabled{opacity:.35;cursor:not-allowed}
 
-.btn.sec2{background:var(--card);color:var(--ink)}
+.btn.sec2{background:rgb(255 255 255/.22);color:#fff;border:1px solid var(--line);box-shadow:none}
 
-.btn.lite{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn.lite{background:rgb(255 255 255/.22);color:#fff;border:1.5px solid var(--line);box-shadow:none}
 
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
@@ -173,6 +174,18 @@ select{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);pa
 .meta{font-size:13px;color:var(--soft)}
 
 .vazio{text-align:center;padding:40px 10px;color:var(--soft)}
+
+.sugestoes{margin:24px 0}
+.sugestoes p{color:var(--soft);margin:6px 0 12px}
+.slider-wrap{padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin:16px 0 20px}
+.slider-wrap input{appearance:none;display:block;width:100%;height:8px;margin:12px 0 16px;border-radius:999px;background:linear-gradient(to right,#c9302c 0%,#e9c23a 25%,#2f8f5b 50%,#e9c23a 75%,#c9302c 100%);cursor:pointer}
+.slider-wrap input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border:3px solid var(--bg);border-radius:50%;background:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.slider-wrap input::-moz-range-thumb{width:18px;height:18px;border:3px solid var(--bg);border-radius:50%;background:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.slider-labels{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--soft)}
+.slider-labels span:nth-child(2){color:var(--ok);font-weight:700}
+.selo.sug-verde{color:var(--ok)}
+.selo.sug-amarelo{color:var(--warn)}
+.selo.sug-vermelho{color:var(--acc)}
 
 .lista{display:grid;gap:8px}
 
@@ -237,6 +250,7 @@ a.loja{display:inline-flex;align-items:center;justify-content:center;text-decora
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
 
 .toast.on{opacity:1}
+.backup-toggle{border:1px solid var(--line);background:var(--card);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
 
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
@@ -282,9 +296,9 @@ const MEDIDAS=[
 
  {id:'busto',nome:'Busto',dica:'Fita na parte mais cheia do peito, reta nas costas.',y:118,x1:54,x2:146},
 
- {id:'cintura',nome:'Cintura',dica:'Na parte mais fina do tronco, acima do umbigo.',y:160,x1:68,x2:132},
+ {id:'cintura',nome:'Cintura',dica:'Meça na linha do umbigo.',y:160,x1:68,x2:132},
 
- {id:'quadril',nome:'Quadril',dica:'Na parte mais larga, passando pelo bumbum.',y:206,x1:58,x2:142}];
+ {id:'quadril',nome:'Quadril',dica:'Na parte mais volumosa do quadril.',y:206,x1:58,x2:142}];
 
 const CORES=[['preto','Preto','#1b1b1b'],['branco','Branco','#f7f5f2'],['bege','Bege','#d9c4a3'],['marrom','Marrom','#7b4f33'],['cinza','Cinza','#9b9b9b'],['azul','Azul','#2e5ea8'],['verde','Verde','#3f7d4e'],['vermelho','Vermelho','#c9302c'],['rosa','Rosa','#e8a0b8'],['amarelo','Amarelo','#e9c23a'],['estampado','Estampado',null]];
 
@@ -354,7 +368,7 @@ function corpoSVG(precisa,ativa){
 
   return `<g opacity="${on?1:.18}"><rect x="${m.x1}" y="${m.y-6}" width="${m.x2-m.x1}" height="12" rx="3" fill="${a?'var(--acc)':'var(--tape)'}"/>${on?ticks:''}</g>`;}).join('');
 
- return `<svg viewBox="0 0 200 420" role="img" aria-label="Corpo de frente com as linhas de medida"><g fill="var(--card)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="40" r="22"/><path d="M92 60 V76 M108 60 V76" fill="none"/><path d="M66 88 Q50 98 46 140 Q44 180 38 220 M134 88 Q150 98 154 140 Q156 180 162 220" fill="none"/><path d="M70 84 Q100 74 130 84 Q141 90 139 112 Q135 140 125 158 Q122 170 133 200 Q141 226 134 252 L124 404 L106 404 L102 270 L98 270 L94 404 L76 404 L66 252 Q59 226 67 200 Q78 170 75 158 Q65 140 61 112 Q59 90 70 84 Z"/></g>${fitas}</svg>`;
+ return `<svg viewBox="0 0 200 420" role="img" aria-label="Ilustração delicada de uma pessoa com linhas de medida"><g stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path fill="var(--card)" d="M76 28 Q100 8 124 28 Q136 42 128 58 Q124 70 114 72 L114 82 Q144 84 151 104 L163 157 Q164 166 155 169 Q147 172 144 163 L132 126 L137 185 Q140 205 130 225 L124 389 Q123 402 112 402 Q101 402 101 389 L99 250 L96 389 Q95 402 84 402 Q73 402 74 389 L68 225 Q58 205 63 185 L67 126 L55 163 Q52 172 44 169 Q35 166 37 157 L49 104 Q56 84 86 82 L86 72 Q76 68 72 58 Q64 42 76 28 Z"/><path fill="none" d="M86 82 Q100 91 114 82 M81 50 Q86 46 91 50 M109 50 Q114 46 119 50 M95 62 Q100 66 105 62"/><path fill="none" stroke="var(--acc)" stroke-width="3" d="M89 69 Q100 74 111 69"/></g>${fitas}</svg>`;
 
 }
 
@@ -426,7 +440,7 @@ function exemplos(){return EXEMPLOS.map(([nome,loja,preco,categoria,subtipo,cor,
 
 const salvo=LS.get('provador.busca',{});
 
-const S={aba:'buscar',passo:1,cats:new Set(salvo.cats||['blusas','vestidos']),subs:new Set(salvo.subs||['blusas:regata','blusas:manga-curta','blusas:manga-longa','vestidos:regata','vestidos:manga','vestidos:chemise']),cores:new Set(salvo.cores||[]),med:Object.assign({busto:'',cintura:'',quadril:''},salvo.med||{}),ativa:null,ordem:'ajuste',pecas:[],erros:{},filtroCat:'todas'};
+const S={aba:'buscar',passo:1,cats:new Set(salvo.cats||[]),subs:new Set(salvo.subs||[]),cores:new Set(salvo.cores||[]),med:Object.assign({busto:'',cintura:'',quadril:''},salvo.med||{}),ativa:null,ordem:'ajuste',pecas:[],erros:{},filtroCat:'todas',sugOffset:0,backup:false};
 
 const guardarBusca=()=>LS.set('provador.busca',{cats:[...S.cats],subs:[...S.subs],cores:[...S.cores],med:S.med});
 
@@ -444,19 +458,20 @@ function avaliar(p,med){
 
  for(const row of p.tabela||[]){
 
-  let dev=0,dentro=true,soma=0,usadas=0;const prob=[];
+  let dev=0,dentro=true,soma=0,usadas=0,gapMax=0,direcao=0;const prob=[];
 
   for(const m of req){const r=row[m];if(!r)continue;usadas++;const v=med[m];const lo=r[0],hi=r[1];
 
+   const gap=v<lo?lo-v:v>hi?v-hi:0;const dir=v<lo?1:v>hi?-1:0;if(gap>gapMax){gapMax=gap;direcao=dir;}
    if(v<lo-tol){dev+=lo-tol-v;prob.push(['folgada',m,lo-tol-v]);}else if(v>hi+tol){dev+=v-hi-tol;prob.push(['justa',m,v-hi-tol]);}
 
    if(v<lo||v>hi)dentro=false;soma+=Math.abs(v-(lo+hi)/2)/Math.max((hi-lo)/2,1);}
 
   if(!usadas)continue;
 
-  const r={tam:row.tam,dev,dentro,score:soma/usadas,prob};
+  const r={tam:row.tam,dev,dentro,score:soma/usadas,prob,gapMax,direcao};
 
-  if(!melhor||r.dev<melhor.dev||(r.dev===melhor.dev&&r.score<melhor.score))melhor=r;}
+  if(!melhor||r.dev<melhor.dev||(r.dev===melhor.dev&&(r.gapMax<melhor.gapMax||(r.gapMax===melhor.gapMax&&r.score<melhor.score))))melhor=r;}
 
  if(!melhor)return null;
 
@@ -496,7 +511,7 @@ function telaPecas(){
 
  const cores=CORES.map(([id,n,h])=>`<button class="chip" data-act="cor" data-v="${id}" aria-pressed="${S.cores.has(id)}"><span class="dot ${h?'':'est'}" style="${h?'background:'+h:''}"></span>${n}</button>`).join('');
 
- app.innerHTML=`${passos()}<h2>O que você quer encontrar?</h2><p class="lead">Escolha as peças. Dentro de cada uma, desmarque os tipos que não quer ver.</p><div class="cats">${cats}</div>${subs?`<div class="sec">Tipos</div><div class="subs">${subs}</div>`:''}<div class="sec">Cores</div><p class="ajuda">${S.cores.size?'Mostrando só as cores marcadas.':'Sem nenhuma marcada, mostramos todas.'}</p><div class="chips">${cores}</div>`;
+ app.innerHTML=`${passos()}<h2 class="titulo-escolha">Escolha as peças.</h2><div class="cats">${cats}</div>${subs?`<div class="sec">Tipos</div><div class="subs">${subs}</div>`:''}<div class="sec">Cores</div><p class="ajuda">${S.cores.size?'Mostrando só as cores marcadas.':'Sem nenhuma marcada, mostramos todas.'} Para uma cor específica fora da lista, cadastre-a no nome da peça; você também pode deixar sem filtro.</p><div class="chips">${cores}</div>`;
 
  const pr=precisa();const ok=S.cats.size>0;
 
@@ -512,13 +527,32 @@ function telaMedidas(){
 
  const fora=MEDIDAS.filter(m=>!pr.includes(m.id)).map(m=>m.nome.toLowerCase());
 
- app.innerHTML=`${passos()}<h2>Suas medidas</h2><p class="lead">Use uma fita métrica, sem apertar. Só pedimos o que as peças escolhidas precisam.</p><div class="medir"><div class="corpo" id="corpo">${corpoSVG(pr,S.ativa)}</div><div>${campos}${fora.length?`<div class="nao">Não precisa de ${fora.join(' nem ')} para essas peças.</div>`:''}</div></div>`;
+ app.innerHTML=`${passos()}<h2>Suas medidas</h2><p class="lead">Use uma fita métrica, sem apertar.</p><div class="medir"><div class="corpo" id="corpo">${corpoSVG(pr,S.ativa)}</div><div>${campos}</div></div>`;
 
  barra.innerHTML=`<div><button class="btn lite" data-act="ir" data-v="1">Voltar</button><button class="btn" data-act="buscar">Ver roupas</button></div>`;
 
 }
 
-function cardPeca(p,a){return `<button class="peca" data-act="ver" data-v="${esc(p.id)}"><div class="foto">${fotoDe(p)}<span class="selo ${a.nivel==='ideal'?'ideal':a.nivel==='quase'?'quase':''}">${esc(rotulo(a))}</span></div><h4>${esc(p.nome)}</h4><div class="preco">${brl.format(p.preco)}</div><div class="meta">Tam. ${esc(a.tam)}${p.loja?' · '+esc(p.loja):''}</div></button>`;}
+function cardPeca(p,a,cor=''){return `<button class="peca" data-act="ver" data-v="${esc(p.id)}"><div class="foto">${fotoDe(p)}<span class="selo ${a.nivel==='ideal'?'ideal':a.nivel==='quase'?'quase':''} ${cor}">${esc(rotulo(a))}</span></div><h4>${esc(p.nome)}</h4><div class="preco">${brl.format(p.preco)}</div><div class="meta">Tam. ${esc(a.tam)}${p.loja?' · '+esc(p.loja):''}</div></button>`;}
+
+function sugestoesHTML(av){
+ const fora=av.filter(x=>x.a.dev>0).sort((x,y)=>x.a.direcao-y.a.direcao||x.a.gapMax-y.a.gapMax||x.a.score-y.a.score);
+ if(!fora.length)return `<div class="vazio">Nada no catÃ¡logo serve nessas medidas e filtros.<br>Tente outras cores ou tipos, ou cadastre mais peÃ§as.</div>`;
+ const min=Math.min(...fora.map(x=>x.a.gapMax)),max=Math.max(...fora.map(x=>x.a.gapMax));
+ const offset=Number.isFinite(S.sugOffset)?S.sugOffset:0,lim=Math.max(min,Math.abs(offset));
+ const perto=fora.filter(x=>Math.abs(x.a.gapMax-min)<.001);
+ const visiveis=offset===0?perto:fora.filter(x=>x.a.gapMax<=lim&&(x.a.direcao===Math.sign(offset)||Math.abs(x.a.gapMax-min)<.001));
+ const cor=x=>{const r=max===min?0:(x.a.gapMax-min)/(max-min);return r<.34?'sug-verde':r<.68?'sug-amarelo':'sug-vermelho';};
+ const range=Math.max(1,Math.ceil(max));
+ return `<section class="sugestoes" aria-labelledby="sug-titulo"><h3 id="sug-titulo">SugestÃµes de tamanho</h3><p>Consideramos todas as medidas exigidas para cada peÃ§a. A maior diferenÃ§a define se ela fica mais justa ou mais folgada.</p><div class="slider-wrap"><label class="ajuda" for="sug-slider">Explorar tamanhos <span id="sug-status" aria-live="polite">${offset===0?'· mais prÃ³ximas':offset<0?'· mais justas, atÃ© '+lim+' cm':'· mais folgadas, atÃ© '+lim+' cm'}</span></label><input id="sug-slider" type="range" min="-${range}" max="${range}" step="0.5" value="${offset}" aria-label="Explorar tamanhos de mais justa a mais folgada"><div class="slider-labels"><span>Mais justa</span><span>Mais prÃ³xima</span><span>Mais folgada</span></div></div>${visiveis.length?`<p class="ajuda">${visiveis.length} ${visiveis.length===1?'sugestÃ£o':'sugestÃµes'}${offset===0?' mais prÃ³ximas':` nessa direÃ§Ã£o, atÃ© ${lim} cm`}</p><div class="grade">${visiveis.map(x=>cardPeca(x.p,x.a,cor(x))).join('')}</div>`:`<div class="vazio">NÃ£o hÃ¡ sugestÃµes nessa direÃ§Ã£o.</div>`}</section>`;
+}
+
+function atualizarSugestoes(){
+ const host=document.getElementById('sugestoes-host');if(!host)return;
+ const med={};for(const id of precisa())med[id]=parseFloat(String(S.med[id]).replace(',','.'));
+ const av=S.pecas.filter(passaFiltro).map(p=>({p,a:avaliar(p,med)})).filter(x=>x.a);
+ host.innerHTML=sugestoesHTML(av);
+}
 
 function telaResultados(){
 
@@ -534,9 +568,11 @@ function telaResultados(){
 
  const resumo=[...S.cats].map(c=>CAT[c].nome).concat(S.cores.size?[...S.cores].map(c=>COR[c][1]):['Todas as cores']).concat(precisa().map(id=>MEDIDAS.find(m=>m.id===id).nome+' '+med[id]+' cm'));
 
- const titulo=servem.length?`${servem.length} ${servem.length>1?'peças servem':'peça serve'} em você`:'Nenhuma peça serve ainda';
+ const titulo='O que encontrei:';
 
- app.innerHTML=`${passos()}<h2>${titulo}</h2><div class="resumo">${resumo.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="ordem"><span class="meta">Comparado com a tabela de medidas de cada peça, não só o P, M, G.</span><select id="ordem" aria-label="Ordenar"><option value="ajuste" ${S.ordem==='ajuste'?'selected':''}>Melhor ajuste</option><option value="preco" ${S.ordem==='preco'?'selected':''}>Menor preço</option></select></div>${servem.length?`<div class="grade">${servem.map(x=>cardPeca(x.p,x.a)).join('')}</div>`:`<div class="vazio">Nada no catálogo serve nessas medidas e filtros.<br>Tente outras cores ou tipos, ou cadastre mais peças.</div>`}${quase.length?`<h3 style="margin:34px 0 6px">Quase servem</h3><p class="lead">Diferença de até 4 cm em alguma medida. Vale provar ou ajustar.</p><div class="grade">${quase.map(x=>cardPeca(x.p,x.a)).join('')}</div>`:''}`;
+ app.innerHTML=`${passos()}<h2>${titulo}</h2><div class="resumo">${resumo.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="ordem"><select id="ordem" aria-label="Ordenar"><option value="ajuste" ${S.ordem==='ajuste'?'selected':''}>Melhor ajuste</option><option value="preco" ${S.ordem==='preco'?'selected':''}>Menor preço</option></select></div>${servem.length?`<div class="grade">${servem.map(x=>cardPeca(x.p,x.a)).join('')}</div>`:`<div class="vazio">Nada no catálogo serve nessas medidas e filtros.<br>Tente outras cores ou tipos, ou cadastre mais peças.</div>`}${quase.length?`<h3 style="margin:34px 0 6px">Quase servem</h3><p class="lead">Diferença de até 4 cm em alguma medida. Vale provar ou ajustar.</p><div class="grade">${quase.map(x=>cardPeca(x.p,x.a)).join('')}</div>`:''}`;
+
+ if(!servem.length){const vazio=app.querySelector('.vazio');if(vazio)vazio.outerHTML=`<div id="sugestoes-host">${sugestoesHTML(av)}</div>`;const quaseTitulo=[...app.querySelectorAll('h3')].find(el=>el.textContent==='Quase servem');if(quaseTitulo){quaseTitulo.nextElementSibling?.remove();quaseTitulo.nextElementSibling?.remove();quaseTitulo.remove();}}
 
  barra.innerHTML=`<div><button class="btn lite" data-act="ir" data-v="2">Medidas</button><button class="btn sec2" data-act="ir" data-v="1">Mudar filtros</button></div>`;
 
@@ -550,9 +586,9 @@ function telaCatalogo(){
 
  const filtros=[['todas','Todas']].concat(CATS.map(c=>[c.id,c.nome])).map(([id,n])=>`<button class="chip" data-act="fcat" data-v="${id}" aria-pressed="${S.filtroCat===id}">${n}</button>`).join('');
 
- app.innerHTML=`<h2 style="margin-top:20px">Catálogo</h2><p class="lead">${S.pecas.length} ${S.pecas.length===1?'peça cadastrada':'peças cadastradas'}. A busca usa só o que está aqui.</p>${DB.ok?'':`<div class="aviso">Este navegador não deixou salvar dados. As peças somem ao fechar a página.</div>`}${ex?`<div class="aviso"><span>Tem peças de exemplo misturadas. Apague quando cadastrar as suas.</span><button class="btn lite" data-act="semex">Apagar exemplos</button></div>`:''}<div class="chips" style="margin-bottom:14px">${filtros}</div>${lista.length?`<div class="lista">${lista.map(p=>`<button class="item" data-act="editar" data-v="${esc(p.id)}"><div class="foto">${fotoDe(p)}</div><div><b>${esc(p.nome)}</b><span class="meta">${esc(CAT[p.categoria].nome)}${p.subtipo?' · '+esc((CAT[p.categoria].subs.find(s=>s[0]===p.subtipo)||[,''])[1]):''}${p.loja?' · '+esc(p.loja):''}<br>Tam. ${(p.tabela||[]).map(r=>esc(r.tam)).join(' ')}</span></div><span class="preco">${brl.format(p.preco)}</span></button>`).join('')}</div>`:`<div class="vazio">Nenhuma peça aqui ainda.</div>`}<div class="sec">Backup</div><p class="ajuda">Os dados ficam só neste celular. Exporte de vez em quando e guarde o arquivo.</p><div class="acoes"><button class="btn lite" data-act="exportar">Exportar backup</button><button class="btn lite" data-act="importar">Importar backup</button></div>`;
+ app.innerHTML=`<h2 style="margin-top:20px">Catálogo</h2><p class="lead">${S.pecas.length} ${S.pecas.length===1?'peça cadastrada':'peças cadastradas'}. A busca usa só o que está aqui.</p>${DB.ok?'':`<div class="aviso">Este navegador não deixou salvar dados. As peças somem ao fechar a página.</div>`}${ex?`<div class="aviso"><span>Tem peças de exemplo misturadas. Apague quando cadastrar as suas.</span><button class="btn lite" data-act="semex">Apagar exemplos</button></div>`:''}<div class="chips" style="margin-bottom:14px">${filtros}</div>${lista.length?`<div class="lista">${lista.map(p=>`<button class="item" data-act="editar" data-v="${esc(p.id)}"><div class="foto">${fotoDe(p)}</div><div><b>${esc(p.nome)}</b><span class="meta">${esc(CAT[p.categoria].nome)}${p.subtipo?' · '+esc((CAT[p.categoria].subs.find(s=>s[0]===p.subtipo)||[,''])[1]):''}${p.loja?' · '+esc(p.loja):''}<br>Tam. ${(p.tabela||[]).map(r=>esc(r.tam)).join(' ')}</span></div><span class="preco">${brl.format(p.preco)}</span></button>`).join('')}</div>`:`<div class="vazio">Nenhuma peça aqui ainda.</div>`}${S.backup?`<div class="sec">Backup</div><p class="ajuda">Os dados ficam só neste celular. Exporte de vez em quando e guarde o arquivo.</p><div class="acoes"><button class="btn lite" data-act="exportar">Exportar backup</button><button class="btn lite" data-act="importar">Importar backup</button></div>`:''}`;
 
- barra.innerHTML=`<div><small>${S.pecas.length} no catálogo</small><button class="btn" data-act="nova">Cadastrar peça</button></div>`;
+ barra.innerHTML=`<div><button class="backup-toggle" data-act="backup" aria-label="Opções de backup" aria-expanded="${S.backup}">⚙</button><small>${S.pecas.length} no catálogo</small><button class="btn" data-act="nova">Cadastrar peça</button></div>`;
 
 }
 
@@ -614,7 +650,7 @@ function abrirForm(id){
 
  const p=id?S.pecas.find(x=>x.id===id):null;
 
- F=p?{...p,tabela:(p.tabela||[]).map(r=>({tam:r.tam,busto:faixaTxt(r.busto),cintura:faixaTxt(r.cintura),quadril:faixaTxt(r.quadril)})),preco:String(p.preco).replace('.',',')}:{id:null,nome:'',loja:'',preco:'',url:'',categoria:'blusas',subtipo:'manga-curta',cor:'preto',estica:0,foto:null,tabela:[{tam:'P'},{tam:'M'},{tam:'G'}].map(r=>({...r,busto:'',cintura:'',quadril:''}))};
+ F=p?{...p,tabela:(p.tabela||[]).map(r=>({tam:r.tam,busto:faixaTxt(r.busto),cintura:faixaTxt(r.cintura),quadril:faixaTxt(r.quadril)})),preco:String(p.preco).replace('.',',')}:{id:null,nome:'',loja:'',preco:'',url:'',categoria:'blusas',subtipo:'manga-curta',cor:'preto',estica:0,foto:null,tabela:[{tam:'P',busto:'',cintura:'',quadril:''}]};
 
  F.erro='';formRender();abrir();
 
@@ -630,11 +666,9 @@ function formRender(){
 
  <label class="f"><span>Nome</span><input type="text" id="f-nome" value="${esc(F.nome)}" placeholder="Vestido midi de malha"></label>
 
- <label class="f"><span>Loja</span><input type="text" id="f-loja" value="${esc(F.loja)}" placeholder="Nome da loja"></label>
 
  <label class="f"><span>Preço</span><input id="f-preco" inputmode="decimal" value="${esc(F.preco)}" placeholder="129,90"></label>
 
- <label class="f"><span>Link da peça (opcional)</span><input type="url" id="f-url" value="${esc(F.url)}" placeholder="https://"></label>
 
   <div class="f"><span>Peça</span><div class="chips">${CATS.map(k=>`<button type="button" class="chip" data-act="fc" data-v="${k.id}" aria-pressed="${F.categoria===k.id}">${k.nome}</button>`).join('')}</div></div>
 
@@ -674,7 +708,7 @@ async function salvarForm(){
 
  if(tabela.some(o=>cols.some(k=>!o[k]))){F.erro='Algum tamanho está sem '+cols.map(nomeMed).join(' ou ')+'. Complete ou apague a linha.';return formRender();}
 
- const p={id:F.id||uid(),nome:F.nome.trim(),loja:F.loja.trim(),preco,url:/^https?:\/\//i.test(F.url.trim())?F.url.trim():'',categoria:F.categoria,subtipo:CAT[F.categoria].subs.length?F.subtipo:null,cor:F.cor,estica:+F.estica,foto:F.foto,tabela,exemplo:false,criado:F.criado||Date.now()};
+ const p={id:F.id||uid(),nome:F.nome.trim(),loja:'',preco,url:'',categoria:F.categoria,subtipo:CAT[F.categoria].subs.length?F.subtipo:null,cor:F.cor,estica:+F.estica,foto:F.foto,tabela,exemplo:false,criado:F.criado||Date.now()};
 
  await DB.salvar(p);await carregar();fechar();S.aba='catalogo';render();aviso('Peça salva');
 
@@ -747,6 +781,7 @@ document.addEventListener('click',async e=>{
   case 'editar':abrirForm(v);break;
 
   case 'fcat':S.filtroCat=v;render();break;
+  case 'backup':S.backup=!S.backup;render();break;
 
   case 'semex':for(const p of S.pecas.filter(p=>p.exemplo))await DB.apagar(p.id);LS.set('provador.semeado',true);await carregar();render();aviso('Exemplos apagados');break;
 
@@ -775,6 +810,8 @@ document.addEventListener('click',async e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='form'){e.preventDefault();salvarForm();}});
 
 document.addEventListener('input',e=>{const m=e.target.dataset.med;if(m){S.med[m]=e.target.value;guardarBusca();}});
+
+document.addEventListener('input',e=>{if(e.target.id==='sug-slider'){S.sugOffset=Number(e.target.value);atualizarSugestoes();const slider=document.getElementById('sug-slider');if(slider){slider.focus({preventScroll:true});slider.value=String(S.sugOffset);}}});
 
 document.addEventListener('focusin',e=>{const m=e.target.dataset&&e.target.dataset.med;if(m&&S.ativa!==m){S.ativa=m;const c=document.getElementById('corpo');if(c)c.innerHTML=corpoSVG(precisa(),m);for(const el of document.querySelectorAll('.campo'))el.classList.toggle('ativo',el.id==='c-'+m);}});
 
