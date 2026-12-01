@@ -296,7 +296,7 @@ const FOLGA=[0,2,4]; // cm de tolerância conforme o tecido
 
 const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
@@ -338,11 +338,11 @@ function roupaSVG(forma,cor,fundo=true){
 
  const c=COR[cor];const fill=c&&c[2]?c[2]:'url(#estampa)';
 
- return <svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${fundo?'<rect width="120" height="150" fill="var(--card)"/>':''}<path d="${FORMAS[forma]}" fill="${fill}" stroke="rgb(0 0 0/.28)" stroke-width="1.5" stroke-linejoin="round"/>${EXTRA[forma]||''}</svg>;
+ return `<svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${fundo?'<rect width="120" height="150" fill="var(--card)"/>':''}<path d="${FORMAS[forma]}" fill="${fill}" stroke="rgb(0 0 0/.28)" stroke-width="1.5" stroke-linejoin="round"/>${EXTRA[forma]||''}</svg>`;
 
 }
 
-const fotoDe=p=>p.foto?<img src="${esc(p.foto)}" alt="" loading="lazy">:roupaSVG(formaDe(p.categoria,p.subtipo),p.cor);
+const fotoDe=p=>p.foto?`<img src="${esc(p.foto)}" alt="" loading="lazy">`:roupaSVG(formaDe(p.categoria,p.subtipo),p.cor);
 
 function corpoSVG(precisa,ativa){
 
@@ -350,11 +350,11 @@ function corpoSVG(precisa,ativa){
 
   const on=precisa.includes(m.id);const a=ativa===m.id;
 
-  let ticks='';for(let x=m.x1+6;x<m.x2;x+=6)ticks+=<line x1="${x}" x2="${x}" y1="${m.y-5}" y2="${m.y-(x%12?1:-1)}" stroke="rgb(0 0 0/.45)" stroke-width="1"/>;
+  let ticks='';for(let x=m.x1+6;x<m.x2;x+=6)ticks+=`<line x1="${x}" x2="${x}" y1="${m.y-5}" y2="${m.y-(x%12?1:-1)}" stroke="rgb(0 0 0/.45)" stroke-width="1"/>`;
 
-  return <g opacity="${on?1:.18}"><rect x="${m.x1}" y="${m.y-6}" width="${m.x2-m.x1}" height="12" rx="3" fill="${a?'var(--acc)':'var(--tape)'}"/>${on?ticks:''}</g>;}).join('');
+  return `<g opacity="${on?1:.18}"><rect x="${m.x1}" y="${m.y-6}" width="${m.x2-m.x1}" height="12" rx="3" fill="${a?'var(--acc)':'var(--tape)'}"/>${on?ticks:''}</g>`;}).join('');
 
- return <svg viewBox="0 0 200 420" role="img" aria-label="Corpo de frente com as linhas de medida"><g fill="var(--card)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="40" r="22"/><path d="M92 60 V76 M108 60 V76" fill="none"/><path d="M66 88 Q50 98 46 140 Q44 180 38 220 M134 88 Q150 98 154 140 Q156 180 162 220" fill="none"/><path d="M70 84 Q100 74 130 84 Q141 90 139 112 Q135 140 125 158 Q122 170 133 200 Q141 226 134 252 L124 404 L106 404 L102 270 L98 270 L94 404 L76 404 L66 252 Q59 226 67 200 Q78 170 75 158 Q65 140 61 112 Q59 90 70 84 Z"/></g>${fitas}</svg>;
+ return `<svg viewBox="0 0 200 420" role="img" aria-label="Corpo de frente com as linhas de medida"><g fill="var(--card)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="40" r="22"/><path d="M92 60 V76 M108 60 V76" fill="none"/><path d="M66 88 Q50 98 46 140 Q44 180 38 220 M134 88 Q150 98 154 140 Q156 180 162 220" fill="none"/><path d="M70 84 Q100 74 130 84 Q141 90 139 112 Q135 140 125 158 Q122 170 133 200 Q141 226 134 252 L124 404 L106 404 L102 270 L98 270 L94 404 L76 404 L66 252 Q59 226 67 200 Q78 170 75 158 Q65 140 61 112 Q59 90 70 84 Z"/></g>${fitas}</svg>`;
 
 }
 
@@ -486,21 +486,21 @@ function rotulo(a){
 
 const app=document.getElementById('app'),barra=document.getElementById('barra'),dlg=document.getElementById('dlg');
 
-function passos(){const n=['Peças','Medidas','Resultados'];return <div class="steps">${n.map((t,i)=><span class="${i+1<=S.passo?'on':''}">${t}</span>).join('')}</div>;}
+function passos(){const n=['Peças','Medidas','Resultados'];return `<div class="steps">${n.map((t,i)=>`<span class="${i+1<=S.passo?'on':''}">${t}</span>`).join('')}</div>`;}
 
 function telaPecas(){
 
- const cats=CATS.map(c=><button class="cat" data-act="cat" data-v="${c.id}" aria-pressed="${S.cats.has(c.id)}">${roupaSVG(c.icone,S.cats.has(c.id)?'preto':'cinza',false)}<b>${c.nome}</b><small>${c.subs.length?c.subs.map(s=>s[1]).join(', '):'Todas'}</small></button>).join('');
+ const cats=CATS.map(c=>`<button class="cat" data-act="cat" data-v="${c.id}" aria-pressed="${S.cats.has(c.id)}">${roupaSVG(c.icone,S.cats.has(c.id)?'preto':'cinza',false)}<b>${c.nome}</b><small>${c.subs.length?c.subs.map(s=>s[1]).join(', '):'Todas'}</small></button>`).join('');
 
- const subs=CATS.filter(c=>S.cats.has(c.id)&&c.subs.length).map(c=><div><p>${c.nome}</p><div class="chips">${c.subs.map(([id,n])=><button class="chip" data-act="sub" data-v="${c.id}:${id}" aria-pressed="${S.subs.has(c.id+':'+id)}">${n}</button>).join('')}</div></div>).join('');
+ const subs=CATS.filter(c=>S.cats.has(c.id)&&c.subs.length).map(c=>`<div><p>${c.nome}</p><div class="chips">${c.subs.map(([id,n])=>`<button class="chip" data-act="sub" data-v="${c.id}:${id}" aria-pressed="${S.subs.has(c.id+':'+id)}">${n}</button>`).join('')}</div></div>`).join('');
 
- const cores=CORES.map(([id,n,h])=><button class="chip" data-act="cor" data-v="${id}" aria-pressed="${S.cores.has(id)}"><span class="dot ${h?'':'est'}" style="${h?'background:'+h:''}"></span>${n}</button>).join('');
+ const cores=CORES.map(([id,n,h])=>`<button class="chip" data-act="cor" data-v="${id}" aria-pressed="${S.cores.has(id)}"><span class="dot ${h?'':'est'}" style="${h?'background:'+h:''}"></span>${n}</button>`).join('');
 
- app.innerHTML=${passos()}<h2>O que você quer encontrar?</h2><p class="lead">Escolha as peças. Dentro de cada uma, desmarque os tipos que não quer ver.</p><div class="cats">${cats}</div>${subs?<div class="sec">Tipos</div><div class="subs">${subs}</div>:''}<div class="sec">Cores</div><p class="ajuda">${S.cores.size?'Mostrando só as cores marcadas.':'Sem nenhuma marcada, mostramos todas.'}</p><div class="chips">${cores}</div>;
+ app.innerHTML=`${passos()}<h2>O que você quer encontrar?</h2><p class="lead">Escolha as peças. Dentro de cada uma, desmarque os tipos que não quer ver.</p><div class="cats">${cats}</div>${subs?`<div class="sec">Tipos</div><div class="subs">${subs}</div>`:''}<div class="sec">Cores</div><p class="ajuda">${S.cores.size?'Mostrando só as cores marcadas.':'Sem nenhuma marcada, mostramos todas.'}</p><div class="chips">${cores}</div>`;
 
  const pr=precisa();const ok=S.cats.size>0;
 
- barra.innerHTML=<div><small>${ok?'Vamos pedir: '+pr.map(nomeMed).join(', '):'Escolha pelo menos uma peça'}</small><button class="btn" data-act="ir" data-v="2" ${ok?'':'disabled'}>Continuar</button></div>;
+ barra.innerHTML=`<div><small>${ok?'Vamos pedir: '+pr.map(nomeMed).join(', '):'Escolha pelo menos uma peça'}</small><button class="btn" data-act="ir" data-v="2" ${ok?'':'disabled'}>Continuar</button></div>`;
 
 }
 
@@ -508,17 +508,17 @@ function telaMedidas(){
 
  const pr=precisa();
 
- const campos=MEDIDAS.map(m=>pr.includes(m.id)?<div class="campo ${S.ativa===m.id?'ativo':''}" id="c-${m.id}"><label for="m-${m.id}"><span class="fita"></span>${m.nome}</label><p>${m.dica}</p><div class="cm"><input id="m-${m.id}" data-med="${m.id}" inputmode="decimal" placeholder="ex.: ${{busto:90,cintura:72,quadril:98}[m.id]}" value="${esc(S.med[m.id])}" autocomplete="off"><span>cm</span></div>${S.erros[m.id]?<div class="erro">${S.erros[m.id]}</div>:''}</div>:'').join('');
+ const campos=MEDIDAS.map(m=>pr.includes(m.id)?`<div class="campo ${S.ativa===m.id?'ativo':''}" id="c-${m.id}"><label for="m-${m.id}"><span class="fita"></span>${m.nome}</label><p>${m.dica}</p><div class="cm"><input id="m-${m.id}" data-med="${m.id}" inputmode="decimal" placeholder="ex.: ${{busto:90,cintura:72,quadril:98}[m.id]}" value="${esc(S.med[m.id])}" autocomplete="off"><span>cm</span></div>${S.erros[m.id]?`<div class="erro">${S.erros[m.id]}</div>`:''}</div>`:'').join('');
 
  const fora=MEDIDAS.filter(m=>!pr.includes(m.id)).map(m=>m.nome.toLowerCase());
 
- app.innerHTML=${passos()}<h2>Suas medidas</h2><p class="lead">Use uma fita métrica, sem apertar. Só pedimos o que as peças escolhidas precisam.</p><div class="medir"><div class="corpo" id="corpo">${corpoSVG(pr,S.ativa)}</div><div>${campos}${fora.length?<div class="nao">Não precisa de ${fora.join(' nem ')} para essas peças.</div>:''}</div></div>;
+ app.innerHTML=`${passos()}<h2>Suas medidas</h2><p class="lead">Use uma fita métrica, sem apertar. Só pedimos o que as peças escolhidas precisam.</p><div class="medir"><div class="corpo" id="corpo">${corpoSVG(pr,S.ativa)}</div><div>${campos}${fora.length?`<div class="nao">Não precisa de ${fora.join(' nem ')} para essas peças.</div>`:''}</div></div>`;
 
- barra.innerHTML=<div><button class="btn lite" data-act="ir" data-v="1">Voltar</button><button class="btn" data-act="buscar">Ver roupas</button></div>;
+ barra.innerHTML=`<div><button class="btn lite" data-act="ir" data-v="1">Voltar</button><button class="btn" data-act="buscar">Ver roupas</button></div>`;
 
 }
 
-function cardPeca(p,a){return <button class="peca" data-act="ver" data-v="${esc(p.id)}"><div class="foto">${fotoDe(p)}<span class="selo ${a.nivel==='ideal'?'ideal':a.nivel==='quase'?'quase':''}">${esc(rotulo(a))}</span></div><h4>${esc(p.nome)}</h4><div class="preco">${brl.format(p.preco)}</div><div class="meta">Tam. ${esc(a.tam)}${p.loja?' · '+esc(p.loja):''}</div></button>;}
+function cardPeca(p,a){return `<button class="peca" data-act="ver" data-v="${esc(p.id)}"><div class="foto">${fotoDe(p)}<span class="selo ${a.nivel==='ideal'?'ideal':a.nivel==='quase'?'quase':''}">${esc(rotulo(a))}</span></div><h4>${esc(p.nome)}</h4><div class="preco">${brl.format(p.preco)}</div><div class="meta">Tam. ${esc(a.tam)}${p.loja?' · '+esc(p.loja):''}</div></button>`;}
 
 function telaResultados(){
 
@@ -534,11 +534,11 @@ function telaResultados(){
 
  const resumo=[...S.cats].map(c=>CAT[c].nome).concat(S.cores.size?[...S.cores].map(c=>COR[c][1]):['Todas as cores']).concat(precisa().map(id=>MEDIDAS.find(m=>m.id===id).nome+' '+med[id]+' cm'));
 
- const titulo=servem.length?${servem.length} ${servem.length>1?'peças servem':'peça serve'} em você:'Nenhuma peça serve ainda';
+ const titulo=servem.length?`${servem.length} ${servem.length>1?'peças servem':'peça serve'} em você`:'Nenhuma peça serve ainda';
 
- app.innerHTML=${passos()}<h2>${titulo}</h2><div class="resumo">${resumo.map(t=><span>${esc(t)}</span>).join('')}</div><div class="ordem"><span class="meta">Comparado com a tabela de medidas de cada peça, não só o P, M, G.</span><select id="ordem" aria-label="Ordenar"><option value="ajuste" ${S.ordem==='ajuste'?'selected':''}>Melhor ajuste</option><option value="preco" ${S.ordem==='preco'?'selected':''}>Menor preço</option></select></div>${servem.length?<div class="grade">${servem.map(x=>cardPeca(x.p,x.a)).join('')}</div>:<div class="vazio">Nada no catálogo serve nessas medidas e filtros.<br>Tente outras cores ou tipos, ou cadastre mais peças.</div>}${quase.length?<h3 style="margin:34px 0 6px">Quase servem</h3><p class="lead">Diferença de até 4 cm em alguma medida. Vale provar ou ajustar.</p><div class="grade">${quase.map(x=>cardPeca(x.p,x.a)).join('')}</div>:''};
+ app.innerHTML=`${passos()}<h2>${titulo}</h2><div class="resumo">${resumo.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="ordem"><span class="meta">Comparado com a tabela de medidas de cada peça, não só o P, M, G.</span><select id="ordem" aria-label="Ordenar"><option value="ajuste" ${S.ordem==='ajuste'?'selected':''}>Melhor ajuste</option><option value="preco" ${S.ordem==='preco'?'selected':''}>Menor preço</option></select></div>${servem.length?`<div class="grade">${servem.map(x=>cardPeca(x.p,x.a)).join('')}</div>`:`<div class="vazio">Nada no catálogo serve nessas medidas e filtros.<br>Tente outras cores ou tipos, ou cadastre mais peças.</div>`}${quase.length?`<h3 style="margin:34px 0 6px">Quase servem</h3><p class="lead">Diferença de até 4 cm em alguma medida. Vale provar ou ajustar.</p><div class="grade">${quase.map(x=>cardPeca(x.p,x.a)).join('')}</div>`:''}`;
 
- barra.innerHTML=<div><button class="btn lite" data-act="ir" data-v="2">Medidas</button><button class="btn sec2" data-act="ir" data-v="1">Mudar filtros</button></div>;
+ barra.innerHTML=`<div><button class="btn lite" data-act="ir" data-v="2">Medidas</button><button class="btn sec2" data-act="ir" data-v="1">Mudar filtros</button></div>`;
 
 }
 
@@ -548,11 +548,11 @@ function telaCatalogo(){
 
  const lista=S.pecas.filter(p=>S.filtroCat==='todas'||p.categoria===S.filtroCat);
 
- const filtros=[['todas','Todas']].concat(CATS.map(c=>[c.id,c.nome])).map(([id,n])=><button class="chip" data-act="fcat" data-v="${id}" aria-pressed="${S.filtroCat===id}">${n}</button>).join('');
+ const filtros=[['todas','Todas']].concat(CATS.map(c=>[c.id,c.nome])).map(([id,n])=>`<button class="chip" data-act="fcat" data-v="${id}" aria-pressed="${S.filtroCat===id}">${n}</button>`).join('');
 
- app.innerHTML=<h2 style="margin-top:20px">Catálogo</h2><p class="lead">${S.pecas.length} ${S.pecas.length===1?'peça cadastrada':'peças cadastradas'}. A busca usa só o que está aqui.</p>${DB.ok?'':'<div class="aviso">Este navegador não deixou salvar dados. As peças somem ao fechar a página.</div>'}${ex?<div class="aviso"><span>Tem peças de exemplo misturadas. Apague quando cadastrar as suas.</span><button class="btn lite" data-act="semex">Apagar exemplos</button></div>:''}<div class="chips" style="margin-bottom:14px">${filtros}</div>${lista.length?<div class="lista">${lista.map(p=><button class="item" data-act="editar" data-v="${esc(p.id)}"><div class="foto">${fotoDe(p)}</div><div><b>${esc(p.nome)}</b><span class="meta">${esc(CAT[p.categoria].nome)}${p.subtipo?' · '+esc((CAT[p.categoria].subs.find(s=>s[0]===p.subtipo)||[,''])[1]):''}${p.loja?' · '+esc(p.loja):''}<br>Tam. ${(p.tabela||[]).map(r=>esc(r.tam)).join(' ')}</span></div><span class="preco">${brl.format(p.preco)}</span></button>).join('')}</div>:<div class="vazio">Nenhuma peça aqui ainda.</div>}<div class="sec">Backup</div><p class="ajuda">Os dados ficam só neste celular. Exporte de vez em quando e guarde o arquivo.</p><div class="acoes"><button class="btn lite" data-act="exportar">Exportar backup</button><button class="btn lite" data-act="importar">Importar backup</button></div>;
+ app.innerHTML=`<h2 style="margin-top:20px">Catálogo</h2><p class="lead">${S.pecas.length} ${S.pecas.length===1?'peça cadastrada':'peças cadastradas'}. A busca usa só o que está aqui.</p>${DB.ok?'':`<div class="aviso">Este navegador não deixou salvar dados. As peças somem ao fechar a página.</div>`}${ex?`<div class="aviso"><span>Tem peças de exemplo misturadas. Apague quando cadastrar as suas.</span><button class="btn lite" data-act="semex">Apagar exemplos</button></div>`:''}<div class="chips" style="margin-bottom:14px">${filtros}</div>${lista.length?`<div class="lista">${lista.map(p=>`<button class="item" data-act="editar" data-v="${esc(p.id)}"><div class="foto">${fotoDe(p)}</div><div><b>${esc(p.nome)}</b><span class="meta">${esc(CAT[p.categoria].nome)}${p.subtipo?' · '+esc((CAT[p.categoria].subs.find(s=>s[0]===p.subtipo)||[,''])[1]):''}${p.loja?' · '+esc(p.loja):''}<br>Tam. ${(p.tabela||[]).map(r=>esc(r.tam)).join(' ')}</span></div><span class="preco">${brl.format(p.preco)}</span></button>`).join('')}</div>`:`<div class="vazio">Nenhuma peça aqui ainda.</div>`}<div class="sec">Backup</div><p class="ajuda">Os dados ficam só neste celular. Exporte de vez em quando e guarde o arquivo.</p><div class="acoes"><button class="btn lite" data-act="exportar">Exportar backup</button><button class="btn lite" data-act="importar">Importar backup</button></div>`;
 
- barra.innerHTML=<div><small>${S.pecas.length} no catálogo</small><button class="btn" data-act="nova">Cadastrar peça</button></div>;
+ barra.innerHTML=`<div><small>${S.pecas.length} no catálogo</small><button class="btn" data-act="nova">Cadastrar peça</button></div>`;
 
 }
 
@@ -578,7 +578,7 @@ function verPeca(id){
 
  const fx=r=>r?(r[0]===r[1]?r[0]:r[0]+'–'+r[1]):'–';
 
- dlg.innerHTML=<div class="dlg"><div class="dlg-top"><h3>${esc(p.nome)}</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div><div class="dlg-corpo"><div class="foto" style="max-width:320px;margin:0 auto 14px">${fotoDe(p)}</div><div class="preco" style="font-size:22px">${brl.format(p.preco)}</div><p class="meta" style="margin:2px 0 12px">${esc(p.loja||'Loja não informada')} · ${ESTICA[p.estica||0]}</p>${a?<p><b>Tamanho sugerido: ${esc(a.tam)}</b> · ${esc(rotulo(a))}</p>:''}<div class="scroll"><table><thead><tr><th>Tam.</th>${cols.map(c=><th>${MEDIDAS.find(m=>m.id===c).nome}</th>).join('')}</tr></thead><tbody>${(p.tabela||[]).map(r=><tr class="${a&&r.tam===a.tam?'melhor':''}"><td>${esc(r.tam)}</td>${cols.map(c=><td>${fx(r[c])}</td>).join('')}</tr>).join('')}<tr class="voce"><td>Você</td>${cols.map(c=><td>${isNaN(med[c])?'–':med[c]}</td>).join('')}</tr></tbody></table></div><p class="ajuda" style="margin-top:8px">Medidas em cm, do corpo, conforme a tabela da loja.</p></div><div class="dlg-pe"><button class="btn lite" data-act="editar" data-v="${esc(p.id)}">Editar</button>${p.url?<a class="btn loja" href="${esc(p.url)}" target="_blank" rel="noopener">Ver na loja</a>:''}</div></div>;
+ dlg.innerHTML=`<div class="dlg"><div class="dlg-top"><h3>${esc(p.nome)}</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div><div class="dlg-corpo"><div class="foto" style="max-width:320px;margin:0 auto 14px">${fotoDe(p)}</div><div class="preco" style="font-size:22px">${brl.format(p.preco)}</div><p class="meta" style="margin:2px 0 12px">${esc(p.loja||'Loja não informada')} · ${ESTICA[p.estica||0]}</p>${a?`<p><b>Tamanho sugerido: ${esc(a.tam)}</b> · ${esc(rotulo(a))}</p>`:''}<div class="scroll"><table><thead><tr><th>Tam.</th>${cols.map(c=>`<th>${MEDIDAS.find(m=>m.id===c).nome}</th>`).join('')}</tr></thead><tbody>${(p.tabela||[]).map(r=>`<tr class="${a&&r.tam===a.tam?'melhor':''}"><td>${esc(r.tam)}</td>${cols.map(c=>`<td>${fx(r[c])}</td>`).join('')}</tr>`).join('')}<tr class="voce"><td>Você</td>${cols.map(c=>`<td>${isNaN(med[c])?'–':med[c]}</td>`).join('')}</tr></tbody></table></div><p class="ajuda" style="margin-top:8px">Medidas em cm, do corpo, conforme a tabela da loja.</p></div><div class="dlg-pe"><button class="btn lite" data-act="editar" data-v="${esc(p.id)}">Editar</button>${p.url?`<a class="btn loja" href="${esc(p.url)}" target="_blank" rel="noopener">Ver na loja</a>`:''}</div></div>`;
 
  abrir();
 
@@ -626,7 +626,7 @@ function formRender(){
 
  dlg.innerHTML=`<form class="dlg" id="form" novalidate><div class="dlg-top"><h3>${F.id?'Editar peça':'Nova peça'}</h3><button type="button" class="x" data-act="fechar" aria-label="Fechar">×</button></div><div class="dlg-corpo">
 
- <div class="f"><span>Foto</span><label class="upl" for="f-foto">${F.foto?<img src="${esc(F.foto)}" alt="Foto da peça">:'Toque para tirar foto ou escolher da galeria'}</label><input id="f-foto" type="file" accept="image/*" hidden></div>
+  <div class="f"><span>Foto</span><label class="upl" for="f-foto">${F.foto?`<img src="${esc(F.foto)}" alt="Foto da peça">`:'Toque para tirar foto ou escolher da galeria'}</label><input id="f-foto" type="file" accept="image/*" hidden></div>
 
  <label class="f"><span>Nome</span><input type="text" id="f-nome" value="${esc(F.nome)}" placeholder="Vestido midi de malha"></label>
 
@@ -636,19 +636,19 @@ function formRender(){
 
  <label class="f"><span>Link da peça (opcional)</span><input type="url" id="f-url" value="${esc(F.url)}" placeholder="https://"></label>
 
- <div class="f"><span>Peça</span><div class="chips">${CATS.map(k=><button type="button" class="chip" data-act="fc" data-v="${k.id}" aria-pressed="${F.categoria===k.id}">${k.nome}</button>).join('')}</div></div>
+  <div class="f"><span>Peça</span><div class="chips">${CATS.map(k=>`<button type="button" class="chip" data-act="fc" data-v="${k.id}" aria-pressed="${F.categoria===k.id}">${k.nome}</button>`).join('')}</div></div>
 
- ${c.subs.length?<div class="f"><span>Tipo</span><div class="chips">${c.subs.map(([id,n])=><button type="button" class="chip" data-act="fs" data-v="${id}" aria-pressed="${F.subtipo===id}">${n}</button>).join('')}</div></div>:''}
+  ${c.subs.length?`<div class="f"><span>Tipo</span><div class="chips">${c.subs.map(([id,n])=>`<button type="button" class="chip" data-act="fs" data-v="${id}" aria-pressed="${F.subtipo===id}">${n}</button>`).join('')}</div></div>`:''}
 
- <div class="f"><span>Cor</span><div class="chips">${CORES.map(([id,n,h])=><button type="button" class="chip" data-act="fcor" data-v="${id}" aria-pressed="${F.cor===id}"><span class="dot ${h?'':'est'}" style="${h?'background:'+h:''}"></span>${n}</button>).join('')}</div></div>
+  <div class="f"><span>Cor</span><div class="chips">${CORES.map(([id,n,h])=>`<button type="button" class="chip" data-act="fcor" data-v="${id}" aria-pressed="${F.cor===id}"><span class="dot ${h?'':'est'}" style="${h?'background:'+h:''}"></span>${n}</button>`).join('')}</div></div>
 
- <div class="f"><span>O tecido estica?</span><div class="chips">${ESTICA.map((n,i)=><button type="button" class="chip" data-act="fe" data-v="${i}" aria-pressed="${+F.estica===i}">${n}</button>).join('')}</div></div>
+  <div class="f"><span>O tecido estica?</span><div class="chips">${ESTICA.map((n,i)=>`<button type="button" class="chip" data-act="fe" data-v="${i}" aria-pressed="${+F.estica===i}">${n}</button>`).join('')}</div></div>
 
- <div class="f"><span>Tabela de medidas da loja (cm)</span><p class="ajuda">Copie da tabela do site. Use um número (88) ou uma faixa (86-90). Para ${c.nome.toLowerCase()} pedimos ${cols.map(nomeMed).join(', ')}.</p><div class="scroll"><table class="tab"><thead><tr><th>Tam.</th>${cols.map(k=><th>${MEDIDAS.find(m=>m.id===k).nome}</th>).join('')}<th></th></tr></thead><tbody>${F.tabela.map((r,i)=><tr><td><input data-row="${i}" data-k="tam" value="${esc(r.tam)}" aria-label="Tamanho" style="min-width:52px"></td>${cols.map(k=><td><input data-row="${i}" data-k="${k}" value="${esc(r[k])}" inputmode="decimal" aria-label="${k} do tamanho ${esc(r.tam)}"></td>).join('')}<td><button type="button" class="mini" data-act="frm" data-v="${i}" aria-label="Remover tamanho">×</button></td></tr>).join('')}</tbody></table></div><div><button type="button" class="btn lite" data-act="fadd" style="margin-top:8px">Adicionar tamanho</button></div></div>
+ <div class="f"><span>Tabela de medidas da loja (cm)</span><p class="ajuda">Copie da tabela do site. Use um número (88) ou uma faixa (86-90). Para ${c.nome.toLowerCase()} pedimos ${cols.map(nomeMed).join(', ')}.</p><div class="scroll"><table class="tab"><thead><tr><th>Tam.</th>${cols.map(k=>`<th>${MEDIDAS.find(m=>m.id===k).nome}</th>`).join('')}<th></th></tr></thead><tbody>${F.tabela.map((r,i)=>`<tr><td><input data-row="${i}" data-k="tam" value="${esc(r.tam)}" aria-label="Tamanho" style="min-width:52px"></td>${cols.map(k=>`<td><input data-row="${i}" data-k="${k}" value="${esc(r[k])}" inputmode="decimal" aria-label="${k} do tamanho ${esc(r.tam)}"></td>`).join('')}<td><button type="button" class="mini" data-act="frm" data-v="${i}" aria-label="Remover tamanho">×</button></td></tr>`).join('')}</tbody></table></div><div><button type="button" class="btn lite" data-act="fadd" style="margin-top:8px">Adicionar tamanho</button></div></div>
 
- ${F.erro?<div class="erro" style="font-size:15px">${esc(F.erro)}</div>:''}
+  ${F.erro?`<div class="erro" style="font-size:15px">${esc(F.erro)}</div>`:''}
 
- </div><div class="dlg-pe">${F.id?<button type="button" class="btn lite" data-act="fdel">Excluir</button>:'<span></span>'}<button type="submit" class="btn">Salvar</button></div></form>`;
+  </div><div class="dlg-pe">${F.id?`<button type="button" class="btn lite" data-act="fdel">Excluir</button>`:'<span></span>'}<button type="submit" class="btn">Salvar</button></div></form>`;
 
 }
 
@@ -795,6 +795,8 @@ dlg.addEventListener('cancel',()=>{});
 /* ---------- Início ---------- */
 
 (async()=>{
+
+ render();
 
  await DB.abrir();
 
